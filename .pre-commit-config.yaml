@@ -13,23 +13,40 @@ ci:
   skip: []
   submodules: false
 
+default_install_hook_types: [pre-commit, pre-push]
+# Hooks without their own `stages` run at pre-commit only. A hook that declares stages in its
+# own manifest (check-added-large-files, end-of-file-fixer and trailing-whitespace declare
+# pre-push too) keeps them unless the stage is pinned here, so those three pin it.
+default_stages: [pre-commit]
+
 repos:
   # Standard pre-commit hooks
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v6.0.0
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c # frozen: v6.0.0
     hooks:
       - id: trailing-whitespace
+        stages: [pre-commit]
       - id: end-of-file-fixer
+        stages: [pre-commit]
       - id: check-yaml
       - id: check-json
       - id: check-added-large-files
+        stages: [pre-commit]
         args: ['--maxkb=1000']
       - id: mixed-line-ending
         args: ['--fix=lf']
 
   # Secret detection
   - repo: https://github.com/gitleaks/gitleaks
-    rev: v8.30.0
+    rev: 83d9cd684c87d95d656c1458ef04895a7f1cbd8e # frozen: v8.30.1
     hooks:
       - id: gitleaks
-        stages: [pre-commit, pre-push]
+        args: ['--config', '.gitleaks.toml', '--ignore-gitleaks-allow']
+
+  # Scans the commits being pushed (full diffs, -diff and NUL files, messages, headers, file
+  # names) with onsa's canonical config; fails on a .gitleaksignore or a gitleaks of another
+  # version. pre-commit hands a hook only the first ref of a push; CI covers every ref.
+  - repo: https://github.com/nullvariant/onsa
+    rev: e5b36051acbb204f6efb780eea89cc4ed2fb3f6a # frozen: v1.0.0
+    hooks:
+      - id: secret-scan-pre-push
