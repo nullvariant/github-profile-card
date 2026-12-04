@@ -8,3 +8,6 @@ allowBuilds:
   esbuild: false
   workerd: false
 strictDepBuilds: true
+minimumReleaseAgeExclude:
+  # Renovate security update: hono@4.13.16
+  - hono@4.13.16
