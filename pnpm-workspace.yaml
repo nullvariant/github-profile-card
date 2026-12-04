@@ -11,3 +11,7 @@ strictDepBuilds: true
 minimumReleaseAgeExclude:
   # Renovate security update: hono@4.13.16
   - hono@4.13.16
+  # Dependabot security update: brace-expansion@5.1.2
+  - brace-expansion@5.1.2
+  # Dependabot security update: baseline-browser-mapping@2.11.41
+  - baseline-browser-mapping@2.11.41
