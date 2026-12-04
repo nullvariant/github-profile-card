@@ -1,56 +1,29 @@
+# Dependabot handles known-vulnerability alerts and their fix PRs (security updates) only.
+# Version-update PRs ("because a newer version exists") are switched off with
+# open-pull-requests-limit: 0. Security updates run under a separate, fixed limit of 10 open
+# PRs and are not delayed by cooldown (GitHub Docs: Dependabot options reference). cooldown only
+# matters for version updates; it stays as insurance in case they are ever enabled.
+# No Dependabot PR is merged automatically; they are merged by hand after review.
+# pnpm is handled by the "npm" ecosystem, which covers npm, pnpm and yarn.
 version: 2
+
 updates:
-  # GitHub Actions - keep SHA-pinned actions up to date
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "weekly"
       day: "monday"
-    commit-message:
-      prefix: "chore(deps)"
-    labels:
-      - "dependencies"
-      - "github-actions"
-    open-pull-requests-limit: 5
-    rebase-strategy: "auto"
-    groups:
-      github-actions:
-        patterns:
-          - "*"
-        update-types:
-          - "minor"
-          - "patch"
+      timezone: "Asia/Tokyo"
+    open-pull-requests-limit: 0
+    cooldown:
+      default-days: 7
 
-  # npm dependencies
   - package-ecosystem: "npm"
     directory: "/"
     schedule:
       interval: "weekly"
       day: "monday"
-    commit-message:
-      prefix: "chore(deps)"
-    labels:
-      - "dependencies"
-      - "npm"
-    open-pull-requests-limit: 5
-    rebase-strategy: "auto"
-    groups:
-      dev-dependencies:
-        patterns:
-          - "@cloudflare/*"
-          - "typescript"
-          - "eslint*"
-          - "@typescript-eslint/*"
-          - "@eslint/*"
-          - "vitest"
-          - "@vitest/*"
-          - "wrangler"
-        update-types:
-          - "minor"
-          - "patch"
-      production-dependencies:
-        patterns:
-          - "hono"
-        update-types:
-          - "minor"
-          - "patch"
+      timezone: "Asia/Tokyo"
+    open-pull-requests-limit: 0
+    cooldown:
+      default-days: 7
