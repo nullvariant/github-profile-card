@@ -47,6 +47,6 @@ repos:
   # names) with onsa's canonical config; fails on a .gitleaksignore or a gitleaks of another
   # version. pre-commit hands a hook only the first ref of a push; CI covers every ref.
   - repo: https://github.com/nullvariant/onsa
-    rev: e5b36051acbb204f6efb780eea89cc4ed2fb3f6a # frozen: v1.0.0
+    rev: 61684720c599f0ee94449547eeee810bac0200c7 # frozen: v2.0.0
     hooks:
       - id: secret-scan-pre-push
